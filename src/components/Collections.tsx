@@ -16,7 +16,7 @@ export default function Collections() {
       className="relative overflow-hidden pb-28 md:pb-36"
       style={{
         background:
-          "linear-gradient(180deg, #eba99d 0%, #f3c6bf 14%, #f9e4de 32%, var(--color-pearl) 55%)",
+          "linear-gradient(180deg, #eba99d 0%, #f3c6bf 14%, rgba(249, 228, 222, 0.55) 34%, rgba(251, 247, 243, 0) 58%)",
       }}
     >
       {/* liquid edge — continuity with the spill */}

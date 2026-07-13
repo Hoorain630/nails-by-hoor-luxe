@@ -10,7 +10,7 @@ export default function Faq() {
   const reduce = useReducedMotion();
 
   return (
-    <section id="faq" aria-label="Frequently asked questions" className="bg-ivory py-24 md:py-32">
+    <section id="faq" aria-label="Frequently asked questions" className="py-24 md:py-32">
       <div className="mx-auto max-w-3xl px-6 md:px-10">
         <SectionHeader
           eyebrow="Good to know"

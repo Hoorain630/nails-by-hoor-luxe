@@ -2,7 +2,7 @@ import { brand, nav } from "@/lib/content";
 
 export default function Footer() {
   return (
-    <footer className="bg-ivory">
+    <footer>
       <div className="mx-auto max-w-7xl px-6 pb-10 pt-20 md:px-10">
         {/* newsletter band */}
         <div className="glass-deep mb-16 flex flex-col items-center gap-6 rounded-[2rem] px-8 py-10 text-center md:flex-row md:justify-between md:px-14 md:text-left">

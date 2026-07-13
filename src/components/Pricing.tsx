@@ -4,7 +4,7 @@ import { addons, brand, pricing, pricingNotes } from "@/lib/content";
 
 export default function Pricing() {
   return (
-    <section id="pricing" aria-label="Pricing" className="bg-pearl py-24 md:py-32">
+    <section id="pricing" aria-label="Pricing" className="py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-6 md:px-10">
         <SectionHeader
           eyebrow="Investment in you"

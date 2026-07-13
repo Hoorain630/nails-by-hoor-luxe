@@ -6,7 +6,7 @@ export default function About() {
   return (
     <>
       {/* editorial quote band */}
-      <section aria-label="Quote" className="bg-pearl py-24 md:py-32">
+      <section aria-label="Quote" className="py-24 md:py-32">
         <Reveal className="mx-auto max-w-3xl px-6 text-center">
           <span className="font-[family-name:var(--font-display)] text-7xl leading-none text-blush-deep">
             “
@@ -16,7 +16,7 @@ export default function About() {
         </Reveal>
       </section>
 
-      <section id="about" aria-label="About Hoor" className="bg-ivory py-24 md:py-32">
+      <section id="about" aria-label="About Hoor" className="py-24 md:py-32">
         <div className="mx-auto max-w-7xl px-6 md:px-10">
           <div className="grid items-start gap-14 lg:grid-cols-2 lg:gap-20">
             <div className="lg:sticky lg:top-36">

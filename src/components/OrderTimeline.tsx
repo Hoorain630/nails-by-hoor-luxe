@@ -9,7 +9,7 @@ export default function OrderTimeline() {
   const reduce = useReducedMotion();
 
   return (
-    <section id="order" aria-label="How to order" className="bg-ivory py-24 md:py-32">
+    <section id="order" aria-label="How to order" className="py-24 md:py-32">
       <div className="mx-auto max-w-4xl px-6 md:px-10">
         <SectionHeader
           eyebrow="The process"
