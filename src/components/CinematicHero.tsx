@@ -72,9 +72,11 @@ export default function CinematicHero() {
           .to(q(".hero-scrollhint"), { opacity: 0, duration: 0.06 }, 0.02)
 
           // Invisible hand-off: the scrub video (same scene, same light)
-          // fades in over the looping background video.
-          .to(q(".scrub-video"), { opacity: 1, duration: 0.1, ease: "sine.inOut" }, 0.06)
-          .to(q(".hero-veil"), { opacity: 0, duration: 0.1, ease: "sine.inOut" }, 0.06)
+          // fades in over the looping background video, while an equal
+          // pearl wash rides above it so overall brightness never shifts.
+          .to(q(".scrub-video"), { opacity: 1, duration: 0.12, ease: "sine.inOut" }, 0.06)
+          .to(q(".hero-veil"), { opacity: 0, duration: 0.12, ease: "sine.inOut" }, 0.06)
+          .to(q(".film-veil"), { opacity: 1, duration: 0.12, ease: "sine.inOut" }, 0.06)
           .to(q(".hero-particle"), { opacity: 0, duration: 0.08 }, 0.08)
 
           // Scroll drives the film: bottle approaches, opens, pours.
@@ -141,7 +143,7 @@ export default function CinematicHero() {
             Sits above the loop and fades in for an invisible hand-off. */}
         <video
           ref={scrubVideoRef}
-          className="scrub-video absolute inset-0 z-20 hidden h-full w-full object-cover opacity-0 will-change-[opacity] md:block"
+          className="scrub-video absolute inset-0 z-20 hidden h-full w-full object-cover opacity-0 will-change-[opacity] [filter:brightness(1.05)_saturate(0.98)] md:block"
           src="/video/bottle-transition.mp4"
           muted
           playsInline
@@ -151,7 +153,9 @@ export default function CinematicHero() {
 
         {/* soft pearl veil so type stays legible and the scene stays light */}
         <div className="hero-veil absolute inset-0 z-10 bg-gradient-to-r from-pearl/85 via-pearl/30 to-pearl/10" />
-        <div className="absolute inset-x-0 top-0 z-10 h-32 bg-gradient-to-b from-pearl/70 to-transparent" />
+        {/* uniform pearl wash above the film — keeps the whole story as light as the hero */}
+        <div className="film-veil pointer-events-none absolute inset-0 z-[25] bg-pearl/30 opacity-0" />
+        <div className="absolute inset-x-0 top-0 z-30 h-32 bg-gradient-to-b from-pearl/70 to-transparent" />
 
         {/* floating luxury particles */}
         {PARTICLES.map((p, i) => (
