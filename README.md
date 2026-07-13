@@ -1,13 +1,13 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Nails by Hoor — Luxury Cinematic Site
 
-## Getting Started
+Scroll-driven luxury rebuild of nails-by-hoor.vercel.app. Next.js + TypeScript + Tailwind v4 + GSAP ScrollTrigger + Lenis + Framer Motion.
 
-First, run the development server:
+## Run
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
+```
 # or
 pnpm dev
 # or
