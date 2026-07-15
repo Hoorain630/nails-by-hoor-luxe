@@ -1,27 +1,42 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { brand, nav } from "@/lib/content";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const lastY = useRef(0);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onScroll = () => {
+      const y = window.scrollY;
+      const delta = y - lastY.current;
+      if (y < 80) {
+        // near the top the bar is always present
+        setHidden(false);
+      } else if (delta > 6) {
+        // travelling down the page — retire the bar
+        setHidden(true);
+        setOpen(false);
+      } else if (delta < -6) {
+        // moving upwards — bring it back
+        setHidden(false);
+      }
+      lastY.current = y;
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50">
-      <nav
-        className={`transition-all duration-500 ${
-          scrolled ? "glass mx-3 mt-3 rounded-2xl md:mx-8" : "bg-transparent"
-        }`}
-        aria-label="Main"
-      >
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-transform duration-500 ease-out ${
+        hidden ? "-translate-y-[130%]" : "translate-y-0"
+      }`}
+    >
+      <nav className="glass mx-3 mt-3 rounded-2xl md:mx-8" aria-label="Main">
         <div className="flex items-center justify-between px-5 py-4 md:px-10">
           <a
             href="#top"
