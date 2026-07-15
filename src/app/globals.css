@@ -13,8 +13,8 @@
   --color-charcoal: #2e2624;
   --color-ink: #201b19;
 
-  --font-display: var(--font-cormorant), "Cormorant Garamond", serif;
-  --font-body: var(--font-manrope), "Manrope", sans-serif;
+  --font-display: var(--font-playfair), "Playfair Display", serif;
+  --font-body: var(--font-inter), "Inter", sans-serif;
 
   --shadow-luxe: 0 24px 60px -24px rgba(166, 120, 92, 0.28);
   --shadow-card: 0 12px 40px -16px rgba(166, 120, 92, 0.22);
@@ -65,7 +65,8 @@ body {
 /* — Editorial helpers — */
 .eyebrow {
   font-family: var(--font-body);
-  font-size: 0.7rem;
+  font-size: 0.72rem;
+  font-weight: 600;
   letter-spacing: 0.32em;
   text-transform: uppercase;
   color: var(--color-rosegold);
@@ -73,15 +74,15 @@ body {
 
 .display {
   font-family: var(--font-display);
-  font-weight: 400;
-  line-height: 1.04;
-  letter-spacing: -0.01em;
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: 0;
   color: var(--color-ink);
 }
 
 .display em {
   font-style: italic;
-  font-weight: 300;
+  font-weight: 500;
   color: var(--color-rosegold);
 }
 
