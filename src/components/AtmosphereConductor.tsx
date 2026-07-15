@@ -15,35 +15,34 @@ gsap.registerPlugin(ScrollTrigger);
  * Journey: pearl white → champagne → warm ivory → blush pink →
  *          rose quartz → champagne glow → soft nude beige → warm pearl
  */
+/* Neutral pearl-and-champagne room; blush exists only as a brief warm
+   reflection near the spill, never as the environment itself. */
 const JOURNEY_A = [
-  "rgba(255,250,244,0.50)", // pearl white
-  "rgba(240,222,200,0.46)", // champagne
-  "rgba(248,240,228,0.46)", // warm ivory
-  "rgba(243,198,191,0.50)", // blush pink
-  "rgba(238,205,207,0.46)", // rose quartz
-  "rgba(242,222,198,0.46)", // champagne glow
-  "rgba(238,220,204,0.46)", // soft nude beige
-  "rgba(252,246,238,0.50)", // warm pearl
+  "rgba(249,246,243,0.52)", // pearl white
+  "rgba(244,214,206,0.30)", // blush *reflection* (spill warmth, low alpha)
+  "rgba(239,231,223,0.48)", // champagne
+  "rgba(245,241,236,0.46)", // warm ivory
+  "rgba(242,230,214,0.44)", // champagne glow
+  "rgba(236,227,218,0.44)", // soft beige
+  "rgba(250,247,243,0.52)", // warm pearl
 ];
 const JOURNEY_B = [
-  "rgba(250,240,232,0.40)",
-  "rgba(248,236,222,0.38)",
-  "rgba(244,232,216,0.36)",
-  "rgba(233,183,178,0.40)",
-  "rgba(226,186,192,0.36)",
-  "rgba(238,214,186,0.36)",
-  "rgba(230,206,186,0.36)",
-  "rgba(246,236,226,0.40)",
+  "rgba(250,244,238,0.42)",
+  "rgba(242,216,206,0.24)",
+  "rgba(244,234,224,0.38)",
+  "rgba(248,242,235,0.36)",
+  "rgba(240,228,212,0.36)",
+  "rgba(238,229,219,0.36)",
+  "rgba(248,243,237,0.42)",
 ];
 const JOURNEY_C = [
-  "rgba(251,247,243,0.46)",
-  "rgba(246,238,228,0.42)",
-  "rgba(249,243,234,0.42)",
-  "rgba(247,222,217,0.42)",
-  "rgba(244,224,224,0.40)",
-  "rgba(247,236,220,0.40)",
-  "rgba(243,230,216,0.40)",
-  "rgba(250,245,238,0.44)",
+  "rgba(249,246,243,0.46)",
+  "rgba(246,226,218,0.28)",
+  "rgba(243,235,227,0.42)",
+  "rgba(247,242,236,0.40)",
+  "rgba(244,234,220,0.40)",
+  "rgba(240,232,223,0.40)",
+  "rgba(250,246,241,0.46)",
 ];
 
 export default function AtmosphereConductor() {

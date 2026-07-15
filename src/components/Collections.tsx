@@ -16,15 +16,15 @@ export default function Collections() {
       className="relative overflow-hidden pb-28 md:pb-36"
       style={{
         background:
-          "linear-gradient(180deg, rgba(235, 169, 157, 0.5) 0%, rgba(243, 198, 191, 0.32) 18%, rgba(249, 228, 222, 0.16) 38%, rgba(251, 247, 243, 0) 60%)",
+          "linear-gradient(180deg, rgba(242, 212, 200, 0.3) 0%, rgba(246, 226, 218, 0.16) 20%, rgba(249, 246, 243, 0) 48%)",
       }}
     >
       {/* liquid edge — continuity with the spill */}
       <svg viewBox="0 0 1440 90" className="w-full" preserveAspectRatio="none" aria-hidden="true">
         <path
           d="M0 0 H1440 V38 Q1300 86 1080 52 T720 60 T360 44 T0 66 Z"
-          fill="#e8a79e"
-          opacity="0.28"
+          fill="#efd3c8"
+          opacity="0.18"
         />
       </svg>
 
@@ -53,7 +53,7 @@ export default function Collections() {
           {featured.map((set, i) => (
             <motion.article
               key={`${set.name}-${i}`}
-              className={`group relative overflow-hidden rounded-[1.75rem] ${
+              className={`group relative overflow-hidden rounded-[1.75rem] ring-1 ring-white/60 shadow-luxe ${
                 i === 0 ? "sm:col-span-2 lg:col-span-4 lg:row-span-2" : "lg:col-span-2"
               }`}
               initial={reduce ? false : { opacity: 0, y: 64, scale: 0.96 }}

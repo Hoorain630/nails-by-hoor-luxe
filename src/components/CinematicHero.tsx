@@ -209,7 +209,7 @@ export default function CinematicHero() {
           className="spill-fade pointer-events-none absolute inset-0 z-40 opacity-0"
           style={{
             background:
-              "radial-gradient(120% 90% at 50% 30%, rgba(243, 198, 191, 0.72) 0%, rgba(238, 183, 174, 0.6) 55%, rgba(235, 169, 157, 0.42) 100%)",
+              "radial-gradient(120% 90% at 50% 30%, rgba(246, 226, 218, 0.55) 0%, rgba(242, 212, 200, 0.4) 55%, rgba(239, 231, 223, 0.3) 100%)",
           }}
         />
         <div className="pointer-events-none absolute inset-0 z-40 hidden items-center justify-center md:flex">

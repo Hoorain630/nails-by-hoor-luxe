@@ -16,17 +16,17 @@ type Filter = "All" | Category;
 const COLLECTION_ATMOSPHERE: Record<Filter, [string, string]> = {
   All: ["rgba(255, 255, 255, 0)", "rgba(255, 255, 255, 0)"],
   // pearls, lace, cateyes → pearl-white shimmer with champagne
-  Bridal: ["rgba(253, 247, 240, 0.44)", "rgba(242, 226, 206, 0.34)"],
+  Bridal: ["rgba(253, 249, 244, 0.36)", "rgba(242, 230, 214, 0.26)"],
   // crystals & sparkle → champagne-gold studio glow
-  Glam: ["rgba(244, 222, 192, 0.42)", "rgba(250, 240, 226, 0.34)"],
+  Glam: ["rgba(244, 226, 200, 0.32)", "rgba(250, 243, 232, 0.26)"],
   // nudes, milky whites → warm ivory calm
-  Minimal: ["rgba(247, 239, 227, 0.44)", "rgba(240, 228, 212, 0.32)"],
+  Minimal: ["rgba(247, 241, 232, 0.34)", "rgba(240, 230, 217, 0.24)"],
   // classic tips → soft nude beige with pearl sheen
-  French: ["rgba(242, 227, 213, 0.42)", "rgba(250, 243, 235, 0.32)"],
-  // blooms & ocean hues → rose quartz warmth
-  Themed: ["rgba(240, 208, 210, 0.42)", "rgba(246, 226, 222, 0.32)"],
-  // wine reds & festive sets → dusty mauve, kept luminous
-  "Eid Special": ["rgba(224, 186, 194, 0.42)", "rgba(238, 212, 214, 0.32)"],
+  French: ["rgba(242, 230, 218, 0.32)", "rgba(250, 244, 237, 0.24)"],
+  // blooms & ocean hues → the gentlest rose-quartz reflection
+  Themed: ["rgba(243, 221, 219, 0.28)", "rgba(247, 235, 230, 0.22)"],
+  // wine reds & festive sets → warm champagne with a mauve whisper
+  "Eid Special": ["rgba(236, 216, 216, 0.28)", "rgba(243, 230, 224, 0.22)"],
 };
 
 export default function Gallery() {
@@ -111,7 +111,7 @@ export default function Gallery() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={reduce ? undefined : { opacity: 0, scale: 0.96 }}
                 transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-                className="group relative mb-5 break-inside-avoid overflow-hidden rounded-3xl"
+                className="group relative mb-5 break-inside-avoid overflow-hidden rounded-3xl ring-1 ring-white/55 shadow-card"
               >
                 <button
                   onClick={() => setLightbox(i)}

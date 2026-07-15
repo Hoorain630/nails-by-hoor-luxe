@@ -49,9 +49,9 @@ html {
   overflow-x: clip;
 
   /* atmosphere tints — driven by AtmosphereConductor on scroll */
-  --atmo-a: rgba(255, 250, 244, 0.5);
-  --atmo-b: rgba(250, 240, 232, 0.4);
-  --atmo-c: rgba(251, 247, 243, 0.46);
+  --atmo-a: rgba(249, 246, 243, 0.52);
+  --atmo-b: rgba(250, 244, 238, 0.42);
+  --atmo-c: rgba(249, 246, 243, 0.46);
   /* per-collection accent pools — tinted by the gallery's active filter */
   --atmo-d1: rgba(255, 255, 255, 0);
   --atmo-d2: rgba(255, 255, 255, 0);
@@ -175,8 +175,9 @@ input:focus-visible {
   position: absolute;
   inset: 0;
   background: url("/images/bg-ambient.png") center / cover no-repeat;
-  /* tuned to sit at the hero's exposure — invisible correction */
-  filter: brightness(1.02) saturate(0.97);
+  /* pulled toward pearl-champagne: the rose scene reads as warm neutral
+     light so it flatters every nail colour, not just pink */
+  filter: brightness(1.06) saturate(0.55);
   /* slight over-scale allows the slow scroll parallax drift */
   transform: scale(1.06) translateY(var(--atmo-shift));
   will-change: transform;
@@ -206,9 +207,9 @@ input:focus-visible {
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(251, 247, 243, 0.34) 0%,
-    rgba(251, 247, 243, 0.18) 40%,
-    rgba(251, 247, 243, 0.3) 100%
+    rgba(249, 246, 243, 0.4) 0%,
+    rgba(245, 241, 236, 0.22) 40%,
+    rgba(239, 231, 223, 0.34) 100%
   );
 }
 
