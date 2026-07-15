@@ -1,12 +1,45 @@
 "use client";
 
+import { useLayoutEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motion, useReducedMotion } from "framer-motion";
 import Reveal from "./Reveal";
 import SectionHeader from "./SectionHeader";
 import { brand, orderSteps } from "@/lib/content";
 
+gsap.registerPlugin(ScrollTrigger);
+
 export default function OrderTimeline() {
   const reduce = useReducedMotion();
+  const listRef = useRef<HTMLOListElement>(null);
+  const fillRef = useRef<HTMLDivElement>(null);
+
+  /* The spine fills with scroll, covering each step as it passes. */
+  useLayoutEffect(() => {
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const tween = gsap.fromTo(
+        fillRef.current,
+        { scaleY: 0 },
+        {
+          scaleY: 1,
+          ease: "none",
+          scrollTrigger: {
+            trigger: listRef.current,
+            start: "top 72%",
+            end: "bottom 60%",
+            scrub: 0.6,
+          },
+        }
+      );
+      return () => {
+        tween.scrollTrigger?.kill();
+        tween.kill();
+      };
+    });
+    return () => mm.revert();
+  }, []);
 
   return (
     <section id="order" aria-label="How to order" className="py-24 md:py-32">
@@ -21,7 +54,18 @@ export default function OrderTimeline() {
           sub="From your dream design to your doorstep — here's exactly how it works."
         />
 
-        <ol className="relative space-y-10 before:absolute before:left-[1.35rem] before:top-2 before:h-[calc(100%-1rem)] before:w-px before:bg-gradient-to-b before:from-blush-deep before:via-champagne before:to-transparent md:space-y-14 md:before:left-1/2">
+        <ol ref={listRef} className="relative space-y-10 md:space-y-14">
+          {/* spine track + scroll-driven fill */}
+          <div
+            aria-hidden="true"
+            className="absolute left-[1.35rem] top-2 h-[calc(100%-1rem)] w-px bg-champagne md:left-1/2"
+          />
+          <div
+            ref={fillRef}
+            aria-hidden="true"
+            className="order-fill absolute left-[1.35rem] top-2 h-[calc(100%-1rem)] w-[3px] -translate-x-[1px] origin-top scale-y-0 rounded-full bg-gradient-to-b from-rosegold via-blush-deep to-blush shadow-[0_0_12px_rgba(192,133,119,0.45)] md:left-1/2"
+          />
+
           {orderSteps.map((step, i) => (
             <motion.li
               key={step.title}

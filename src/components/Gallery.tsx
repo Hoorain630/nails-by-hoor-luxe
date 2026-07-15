@@ -100,8 +100,8 @@ export default function Gallery() {
           ))}
         </Reveal>
 
-        {/* editorial masonry */}
-        <div className="columns-2 gap-5 md:columns-3 xl:columns-4 [column-fill:_balance]">
+        {/* uniform editorial grid */}
+        <div className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-5 xl:grid-cols-4">
           <AnimatePresence mode="popLayout">
             {visible.map((set, i) => (
               <motion.figure
@@ -110,8 +110,8 @@ export default function Gallery() {
                 initial={reduce ? false : { opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={reduce ? undefined : { opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-                className="group relative mb-5 break-inside-avoid overflow-hidden rounded-3xl ring-1 ring-white/55 shadow-card"
+                transition={{ duration: 0.55, delay: (i % 4) * 0.05, ease: [0.16, 1, 0.3, 1] }}
+                className="group relative overflow-hidden rounded-3xl ring-1 ring-white/55 shadow-card"
               >
                 <button
                   onClick={() => setLightbox(i)}
@@ -122,9 +122,9 @@ export default function Gallery() {
                     src={set.image}
                     alt={`${set.name} — ${set.category} press-on nail set`}
                     width={640}
-                    height={i % 3 === 1 ? 860 : 640}
+                    height={800}
                     sizes="(max-width: 768px) 50vw, 25vw"
-                    className="w-full object-cover transition-transform duration-[1.1s] ease-out group-hover:scale-[1.07]"
+                    className="aspect-[4/5] w-full object-cover transition-transform duration-[1.1s] ease-out group-hover:scale-[1.07]"
                   />
                   <figcaption className="absolute inset-x-3 bottom-3 translate-y-2 rounded-2xl px-4 py-2.5 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 glass">
                     <p className="text-[0.55rem] uppercase tracking-[0.26em] text-rosegold">{set.category}</p>

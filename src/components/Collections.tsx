@@ -70,18 +70,19 @@ export default function Collections() {
                   className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.06]"
                 />
               </div>
-              <div className="absolute inset-0 bg-gradient-to-t from-ink/45 via-transparent to-transparent opacity-80 transition-opacity duration-500 group-hover:opacity-100" />
-              <div className="glass absolute inset-x-4 bottom-4 flex items-center justify-between rounded-2xl px-5 py-3.5">
+              <div className="absolute inset-0 bg-gradient-to-t from-ink/25 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+              {/* label appears only on hover / keyboard focus */}
+              <div className="glass absolute inset-x-3 bottom-3 flex translate-y-3 items-center justify-between rounded-xl px-4 py-2.5 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100">
                 <div>
-                  <p className="text-[0.58rem] uppercase tracking-[0.28em] text-rosegold">{set.category}</p>
-                  <h3 className="font-[family-name:var(--font-display)] text-xl text-ink">{set.name}</h3>
+                  <p className="text-[0.52rem] uppercase tracking-[0.26em] text-rosegold">{set.category}</p>
+                  <h3 className="font-[family-name:var(--font-display)] text-base text-ink">{set.name}</h3>
                 </div>
                 <a
                   href={brand.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Order ${set.name} on Instagram`}
-                  className="grid h-9 w-9 place-items-center rounded-full bg-ink text-pearl transition-colors group-hover:bg-rosegold"
+                  className="grid h-8 w-8 place-items-center rounded-full bg-ink text-sm text-pearl transition-colors group-hover:bg-rosegold"
                 >
                   →
                 </a>

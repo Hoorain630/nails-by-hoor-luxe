@@ -36,7 +36,10 @@ export default function Navbar() {
         hidden ? "-translate-y-[130%]" : "translate-y-0"
       }`}
     >
-      <nav className="glass mx-3 mt-3 rounded-2xl md:mx-8" aria-label="Main">
+      <nav
+        className="bg-gradient-to-b from-pearl/90 via-pearl/50 to-transparent pb-3"
+        aria-label="Main"
+      >
         <div className="flex items-center justify-between px-5 py-4 md:px-10">
           <a
             href="#top"
