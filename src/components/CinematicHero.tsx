@@ -203,11 +203,13 @@ export default function CinematicHero() {
         </div>
 
         {/* the spilled polish dissolves into the Collections gradient */}
+        {/* translucent blush tint — the polish colors the atmosphere while the
+            glossy flooded frame keeps shining through underneath */}
         <div
           className="spill-fade pointer-events-none absolute inset-0 z-40 opacity-0"
           style={{
             background:
-              "linear-gradient(180deg, #f3c6bf 0%, #eba99d 55%, #e8a79e 100%)",
+              "radial-gradient(120% 90% at 50% 30%, rgba(243, 198, 191, 0.72) 0%, rgba(238, 183, 174, 0.6) 55%, rgba(235, 169, 157, 0.42) 100%)",
           }}
         />
         <div className="pointer-events-none absolute inset-0 z-40 hidden items-center justify-center md:flex">

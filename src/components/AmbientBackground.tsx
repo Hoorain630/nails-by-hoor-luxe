@@ -9,6 +9,7 @@ export default function AmbientBackground() {
   return (
     <div className="ambient-root" aria-hidden="true">
       <div className="ambient-img" />
+      <div className="ambient-atmo" />
       <div className="ambient-veil" />
       <div className="ambient-glow" />
       <div className="ambient-sweep" />

@@ -1,4 +1,5 @@
 import AmbientBackground from "@/components/AmbientBackground";
+import AtmosphereConductor from "@/components/AtmosphereConductor";
 import Navbar from "@/components/Navbar";
 import CinematicHero from "@/components/CinematicHero";
 import Collections from "@/components/Collections";
@@ -15,6 +16,7 @@ export default function Home() {
   return (
     <>
       <AmbientBackground />
+      <AtmosphereConductor />
       <Navbar />
       <main>
         <CinematicHero />

@@ -47,6 +47,15 @@ html.lenis body {
 
 html {
   overflow-x: clip;
+
+  /* atmosphere tints — driven by AtmosphereConductor on scroll */
+  --atmo-a: rgba(255, 250, 244, 0.5);
+  --atmo-b: rgba(250, 240, 232, 0.4);
+  --atmo-c: rgba(251, 247, 243, 0.46);
+  /* per-collection accent pools — tinted by the gallery's active filter */
+  --atmo-d1: rgba(255, 255, 255, 0);
+  --atmo-d2: rgba(255, 255, 255, 0);
+  --atmo-shift: 0%;
 }
 
 body {
@@ -168,6 +177,27 @@ input:focus-visible {
   background: url("/images/bg-ambient.png") center / cover no-repeat;
   /* tuned to sit at the hero's exposure — invisible correction */
   filter: brightness(1.02) saturate(0.97);
+  /* slight over-scale allows the slow scroll parallax drift */
+  transform: scale(1.06) translateY(var(--atmo-shift));
+  will-change: transform;
+}
+
+/* evolving atmosphere — two drifting light pools, two collection accents,
+   and a vertical wash, all breathing through the scroll-driven palette */
+.ambient-atmo {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(85% 65% at 22% 20%, var(--atmo-a) 0%, rgba(255, 255, 255, 0) 65%),
+    radial-gradient(75% 60% at 78% 55%, var(--atmo-b) 0%, rgba(255, 255, 255, 0) 70%),
+    radial-gradient(70% 55% at 40% 88%, var(--atmo-d1) 0%, rgba(255, 255, 255, 0) 70%),
+    radial-gradient(60% 50% at 85% 12%, var(--atmo-d2) 0%, rgba(255, 255, 255, 0) 70%),
+    linear-gradient(180deg, var(--atmo-c) 0%, rgba(255, 255, 255, 0) 45%, var(--atmo-c) 100%);
+  animation: atmo-breathe 22s ease-in-out infinite;
+}
+@keyframes atmo-breathe {
+  0%, 100% { opacity: 0.88; }
+  50% { opacity: 1; }
 }
 
 /* readability veil — lifts type contrast without dulling the scene */

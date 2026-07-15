@@ -3,11 +3,31 @@
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import gsap from "gsap";
 import SectionHeader from "./SectionHeader";
 import Reveal from "./Reveal";
 import { categories, nailSets, type Category } from "@/lib/content";
 
 type Filter = "All" | Category;
+
+/* Each collection re-lights the room: soft luxury complements of the sets'
+   dominant tones (never copied literally, never dark), fed to the ambient
+   atmosphere's accent pools. */
+const COLLECTION_ATMOSPHERE: Record<Filter, [string, string]> = {
+  All: ["rgba(255, 255, 255, 0)", "rgba(255, 255, 255, 0)"],
+  // pearls, lace, cateyes → pearl-white shimmer with champagne
+  Bridal: ["rgba(253, 247, 240, 0.44)", "rgba(242, 226, 206, 0.34)"],
+  // crystals & sparkle → champagne-gold studio glow
+  Glam: ["rgba(244, 222, 192, 0.42)", "rgba(250, 240, 226, 0.34)"],
+  // nudes, milky whites → warm ivory calm
+  Minimal: ["rgba(247, 239, 227, 0.44)", "rgba(240, 228, 212, 0.32)"],
+  // classic tips → soft nude beige with pearl sheen
+  French: ["rgba(242, 227, 213, 0.42)", "rgba(250, 243, 235, 0.32)"],
+  // blooms & ocean hues → rose quartz warmth
+  Themed: ["rgba(240, 208, 210, 0.42)", "rgba(246, 226, 222, 0.32)"],
+  // wine reds & festive sets → dusty mauve, kept luminous
+  "Eid Special": ["rgba(224, 186, 194, 0.42)", "rgba(238, 212, 214, 0.32)"],
+};
 
 export default function Gallery() {
   const [filter, setFilter] = useState<Filter>("All");
@@ -15,6 +35,17 @@ export default function Gallery() {
   const reduce = useReducedMotion();
 
   const visible = filter === "All" ? nailSets : nailSets.filter((s) => s.category === filter);
+
+  // the room slowly re-lights itself around the chosen collection
+  useEffect(() => {
+    const [d1, d2] = COLLECTION_ATMOSPHERE[filter];
+    gsap.to(document.documentElement, {
+      "--atmo-d1": d1,
+      "--atmo-d2": d2,
+      duration: 1.6,
+      ease: "sine.inOut",
+    });
+  }, [filter]);
 
   const step = useCallback(
     (dir: 1 | -1) => {
