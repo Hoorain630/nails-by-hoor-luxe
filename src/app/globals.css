@@ -13,8 +13,8 @@
   --color-charcoal: #2e2624;
   --color-ink: #201b19;
 
-  --font-display: var(--font-playfair), "Playfair Display", serif;
-  --font-body: var(--font-inter), "Inter", sans-serif;
+  --font-display: var(--font-bodoni), "Bodoni Moda", "Didot", serif;
+  --font-body: var(--font-satoshi), "Satoshi", "Inter", sans-serif;
 
   --shadow-luxe: 0 24px 60px -24px rgba(166, 120, 92, 0.28);
   --shadow-card: 0 12px 40px -16px rgba(166, 120, 92, 0.22);
@@ -60,8 +60,10 @@ html {
 
 body {
   background: var(--color-pearl);
-  color: var(--color-charcoal);
+  /* soft warm grey — editorial body text is never pure black */
+  color: #56504b;
   font-family: var(--font-body);
+  font-weight: 450;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
@@ -83,15 +85,15 @@ body {
 
 .display {
   font-family: var(--font-display);
-  font-weight: 500;
-  line-height: 1.08;
-  letter-spacing: 0;
+  font-weight: 460;
+  line-height: 1.12;
+  letter-spacing: 0.01em;
   color: var(--color-ink);
 }
 
 .display em {
   font-style: italic;
-  font-weight: 500;
+  font-weight: 440;
   color: var(--color-rosegold);
 }
 
@@ -122,6 +124,7 @@ body {
   background: var(--color-ink);
   color: var(--color-pearl);
   font-size: 0.72rem;
+  font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   transition: background 0.4s ease, transform 0.4s ease, box-shadow 0.4s ease;
@@ -141,6 +144,7 @@ body {
   border: 1px solid rgba(46, 38, 36, 0.28);
   color: var(--color-ink);
   font-size: 0.72rem;
+  font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   background: rgba(255, 255, 255, 0.35);

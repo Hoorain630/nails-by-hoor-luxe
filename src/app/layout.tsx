@@ -1,19 +1,23 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Inter } from "next/font/google";
+import { Bodoni_Moda } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
 
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
+/* Editorial Didone for headings — the Vogue / Dior register. */
+const bodoni = Bodoni_Moda({
+  variable: "--font-bodoni",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
 });
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+/* Modern grotesk for nav, body, and UI. */
+const satoshi = localFont({
+  variable: "--font-satoshi",
+  src: [
+    { path: "../fonts/Satoshi-Variable.woff2", weight: "300 900", style: "normal" },
+    { path: "../fonts/Satoshi-VariableItalic.woff2", weight: "300 900", style: "italic" },
+  ],
 });
 
 export const metadata: Metadata = {
@@ -33,7 +37,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${playfair.variable} ${inter.variable}`}>
+    <html lang="en" className={`${bodoni.variable} ${satoshi.variable}`}>
       <body>
         <SmoothScroll>{children}</SmoothScroll>
       </body>

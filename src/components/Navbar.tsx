@@ -35,7 +35,7 @@ export default function Navbar() {
               <li key={item.href}>
                 <a
                   href={item.href}
-                  className="text-[0.78rem] font-semibold tracking-[0.22em] uppercase text-ink hover:text-rosegold transition-colors"
+                  className="text-[0.76rem] font-medium tracking-[0.24em] uppercase text-ink hover:text-rosegold transition-colors"
                 >
                   {item.label}
                 </a>
@@ -72,7 +72,7 @@ export default function Navbar() {
                 <a
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="block text-sm font-semibold tracking-[0.18em] uppercase text-ink"
+                  className="block text-sm font-medium tracking-[0.2em] uppercase text-ink"
                 >
                   {item.label}
                 </a>

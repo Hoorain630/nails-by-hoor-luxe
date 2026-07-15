@@ -176,9 +176,9 @@ export default function CinematicHero() {
 
         {/* hero copy */}
         <div className="hero-copy relative z-30 mx-auto flex h-full max-w-7xl items-center px-6 md:px-10">
-          <div className="w-full min-w-0 max-w-2xl pt-24">
+          <div className="w-full min-w-0 max-w-3xl pt-24">
             <p className="eyebrow mb-6">✦ {hero.eyebrow} ✦</p>
-            <h1 className="display text-4xl sm:text-5xl md:text-6xl xl:text-7xl">
+            <h1 className="display text-4xl sm:text-5xl md:text-6xl xl:text-[5.5rem]">
               {hero.titleLine1}
               <br />
               <em>{hero.titleLine2}</em>
